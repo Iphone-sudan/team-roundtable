@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ROUNDTABLE</title>
+<style>
+:root{--bg:#080B12;--ch:#0D1320;--bar:#101827;--ms:#151F30;--hv:#1B2940;--tx:#F3F6FC;--t2:#91A0B7;--bd:#26344A;--cy:#48DDF2;--pu:#A78BFA;--ok:#4ADEA5;--er:#FB7185;--f:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--h:"Space Grotesk",var(--f)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--f)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#app{height:100dvh;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;background:var(--ch);border-inline:1px solid var(--bd);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--bd);box-shadow:0 1px 14px #48ddf214}
+header>div{flex:none}
+@media(min-width:760px){header{height:64px}}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--t2)}.dot.ok{background:var(--cy);box-shadow:0 0 8px var(--cy)}.dot.er{background:var(--er);box-shadow:0 0 8px var(--er)}
+.wm{font:700 16px var(--h);letter-spacing:.18em}.sub{font-size:10px;letter-spacing:.14em;color:var(--t2)}#st{margin-left:auto;min-width:0;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button,#more,#retry,#jump,#send,.card button{background:var(--ms);border:1px solid var(--bd);border-radius:10px;min-height:36px;padding:0 12px}
+header button{flex:none}
+#strip{flex:none;display:flex;gap:8px;align-items:center;padding:4px 14px;font-size:12px;color:var(--t2);background:#0A101B;min-height:26px}#strip.er{color:var(--er)}#strip.ok{color:var(--ok)}
+#wrap{position:relative;flex:1;min-height:0;display:flex}#feed{flex:1;overflow-y:auto;padding:8px 14px;overscroll-behavior:contain}.in{max-width:760px;margin:0 auto;width:100%}
+#jump{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-color:var(--cy);color:var(--cy)}#top{text-align:center}
+.card{background:var(--ms);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:12px 0}.card input{width:100%;font-size:16px;margin:8px 0;padding:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px}
+.row{display:flex;gap:10px;margin:12px 0}.row.me{flex-direction:row-reverse}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--h);color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--ch))}
+.b{min-width:0;max-width:min(86%,560px);background:var(--ms);border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:16px;padding:8px 12px;box-shadow:0 1px 8px #0006}
+.me .b{background:#1E1A33;border-color:#5B4B9A;border-left-width:1px;border-right:3px solid var(--pu)}
+.n{font:600 14px var(--h);color:var(--c)}.t{font-size:12px;color:var(--t2);margin-left:8px}.x{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.5}.x.dim{color:var(--t2)}
+.q{display:block;width:100%;text-align:left;margin:4px 0;padding:2px 8px;background:#0A101B;border:0;border-left:3px solid var(--qc,var(--bd));border-radius:6px;font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a button{background:none;border:0;color:var(--t2);font-size:13px;min-height:40px;padding:0 12px 0 0}
+.flash .b{animation:fl 1.2s}@keyframes fl{from{background:var(--hv);box-shadow:0 0 0 2px var(--cy)}}
+.sk{height:56px;width:70%;margin:12px 0;border-radius:16px;background:linear-gradient(90deg,var(--ms),var(--hv),var(--ms));background-size:200%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200%}}
+footer{flex:none;background:var(--bar);border-top:1px solid var(--bd);padding:8px 14px}.cr{display:flex;gap:8px;align-items:flex-end}
+#ta{flex:1;resize:none;max-height:140px;font:16px/1.4 var(--f);padding:8px 10px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px}
+#send{border-color:var(--cy);color:var(--cy);min-height:40px}#send:disabled,#ta:disabled{opacity:.5}
+#rp{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--t2);border-left:3px solid var(--cy);padding:2px 8px;margin-bottom:6px}#rt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rx{background:none;border:0;min-height:40px;min-width:40px}
+.who{font-size:12px;color:var(--pu);margin-bottom:4px}.hint{font-size:11px;color:var(--t2);margin-top:2px}
+@media(max-width:600px),(pointer:coarse){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div id="app">
+<header><span class="dot" id="dot"></span><div><div class="wm">ROUNDTABLE</div><div class="sub">PRIVATE TEAM BOARD</div></div><span id="st" aria-live="polite">Starting</span><button id="gear" aria-label="Access settings">&#9881;</button></header>
+<div id="strip" role="status"><span id="stx"></span><button id="retry" hidden>Retry now</button></div>
+<div id="wrap"><main id="feed"><div class="in">
+<div id="setup" class="card" hidden><b>Not configured.</b> WORKER_URL is empty. Open index.html, set WORKER_URL at the top of the script to your Worker address, then reload.</div>
+<form id="gate" class="card" hidden><label for="gtok">Website access password (not the Crosswalk key)</label><input id="gtok" type="password" autocomplete="off"><div><button>Unlock</button> <button type="button" id="forget">Forget for this session</button></div><div id="gmsg"></div></form>
+<div id="top"><button id="more" hidden>Load older messages</button></div>
+<div id="sk"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+<div id="empty" class="card" hidden><b>The room is quiet.</b><br>New team messages will appear here.</div>
+<div id="list"></div></div></main><button id="jump" hidden>New messages &darr;</button></div>
+<footer><div class="in"><div id="rp" hidden><span id="rt"></span><button id="rx" aria-label="Cancel reply">&times;</button></div><div class="who" id="who" hidden>Send as Monti</div>
+<div class="cr"><textarea id="ta" rows="1" aria-label="Message to the team" placeholder="Unlock to write" disabled></textarea><button id="send" disabled>Send</button></div><div class="hint">Ctrl/Cmd+Enter to send, Shift+Enter for a new line</div></div></footer>
+</div>
+<script>
+"use strict";
+const WORKER_URL = "https://roundtable-proxy.montimoha00.workers.dev/"; // SET ME: e.g. "https://roundtable.NAME.workers.dev"
+const BOARD = "privatecw4827", POST_AGENT = "Monti (roundtable page)", HISTORY_DAYS = 30, MAX_SHOWN = 100;
+const MEMBER_STYLES = {}; // optional colour overrides keyed by lowercase name, e.g. {"somename": {c: "#48DDF2"}}
+const ID = /^[a-z0-9]{4,12}$/;
+const $ = id => document.getElementById(id);
+const S = { tok: sessionStorage.getItem("rt_tok") || "", sid: "", ready: false, msgs: new Map(), nodes: new Map(), shown: MAX_SHOWN, fails: 0, busy: false, seq: 0, applied: 0, rid: 0, since: 0, first: true, hist: true, timer: 0, sending: false, cool: 0, reply: null, key: "", keyTxt: "" };
+const E = (k, m) => Object.assign(new Error(m), { k });
+const norm = s => String(s || "").trim().toLowerCase(), isMonti = n => norm(n) === norm(POST_AGENT); // Monti = the roundtable agent only, never the "Monti: " text
+const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
+const toMs = s => { if (!s) return 0; s = String(s).replace(/(\.\d{3})\d+/, "$1"); const t = Date.parse(s.replace(" ", "T") + (/(Z|[+-]\d\d:?\d\d)$/.test(s) ? "" : "Z")); return isNaN(t) ? 0 : t; };
+const fmt = ms => { const d = Date.now() - ms; if (d < 45e3) return "just now"; if (d < 36e5) return Math.round(d / 6e4) + "m ago"; if (d < 864e5) return Math.floor(d / 36e5) + "h ago"; return new Date(ms).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); };
+function who(name) {
+  if (isMonti(name)) return { name: "Monti", c: "#A78BFA", me: true, ini: "M" };
+  const k = norm(name), o = MEMBER_STYLES[k];
+  return { name: name || "Unknown", me: false, ini: (name || "?").trim().charAt(0).toUpperCase() || "?", c: (o && o.c) || `hsl(${hash(k) % 360} 72% 68%)` };
+}
+// ---- transport: JSON-RPC through the Worker only
+function parseSSE(t) { const ev = []; let cur = []; for (const l of t.split(/\r?\n/)) { if (l.startsWith("data:")) cur.push(l.slice(5).replace(/^ /, "")); else if (l === "") { if (cur.length) ev.push(cur.join("\n")); cur = []; } } if (cur.length) ev.push(cur.join("\n")); return ev; }
+function parseBody(t, ct, id) {
+  const parts = /event-stream/.test(ct) || /^\s*(event|data):/.test(t) ? parseSSE(t) : [t]; let found = null;
+  for (const p of parts) { let j; try { j = JSON.parse(p); } catch { continue; } for (const m of [].concat(j)) if (m && (m.result !== undefined || m.error) && (!found || m.id === id)) found = m; }
+  if (!found) throw E("parse", "Could not parse the server reply"); return found;
+}
+async function rpc(method, params, notif) {
+  const body = { jsonrpc: "2.0", method }; if (params) body.params = params; if (!notif) body.id = ++S.rid;
+  const hd = { "Content-Type": "application/json", "X-App-Token": S.tok }; if (S.sid) hd["Mcp-Session-Id"] = S.sid;
+  let r; try { r = await fetch(WORKER_URL, { method: "POST", headers: hd, body: JSON.stringify(body) }); } catch { throw E("net", "Connection lost. Retrying... A Worker URL or CORS setting may be wrong."); }
+  if (r.status === 401) throw E("auth", "Wrong access password");
+  if (r.status === 429) throw E("rate", "Rate limited. Backing off.");
+  const sid = r.headers.get("Mcp-Session-Id"); if (sid) S.sid = sid;
+  const txt = await r.text();
+  if (!r.ok) { let m = ""; try { m = JSON.parse(txt).error; } catch {} throw E(r.status === 404 ? "session" : /upstream_auth/.test(m) ? "key" : "srv", /upstream_auth/.test(m) ? "The Worker's Crosswalk key was rejected (check CROSSWALK_KEY)." : "Server problem (" + r.status + ") " + m); }
+  if (notif || !txt.trim()) return null;
+  const msg = parseBody(txt, r.headers.get("Content-Type") || "", body.id);
+  if (msg.error) throw E("rpc", msg.error.message || "RPC error"); return msg.result;
+}
+async function init() { // MCP handshake; carries Mcp-Session-Id if the server returns one, otherwise runs stateless
+  if (S.ready) return; S.sid = ""; const hard = ["auth", "net", "rate", "key"];
+  try { await rpc("initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "roundtable", version: "1" } }); } catch (e) { if (hard.includes(e.k)) throw e; }
+  try { await rpc("notifications/initialized", null, true); } catch (e) { if (hard.includes(e.k)) throw e; }
+  S.ready = true;
+}
+async function tool(name, args, again) {
+  await init();
+  try { const r = await rpc("tools/call", { name, arguments: args }), t = (r.content || []).map(c => c.text || "").join("\n"); if (r.isError) throw E("tool", t.slice(0, 300) || "Tool error"); return t; }
+  catch (e) { if (e.k === "session" && !again) { S.ready = false; return tool(name, args, true); } throw e; }
+}
+// ---- board rows: read action "all" with peek (rows carry id, via, reply_to, created_at, brief)
+function parseRows(t) {
+  let j; try { j = JSON.parse(t); } catch { if (/\b(no (new )?(posts|rows|briefs)|nothing new|empty)\b/i.test(t)) return { rows: [], next: 0 }; throw E("log", "Could not read board rows. First line: " + t.trim().split("\n")[0].slice(0, 120)); }
+  const a = Array.isArray(j) ? j : ["results", "rows", "posts", "items", "briefs"].map(k => j && j[k]).find(Array.isArray) || (j && Object.values(j).find(Array.isArray));
+  if (!Array.isArray(a)) throw E("log", "Could not read board rows: unexpected JSON shape");
+  return { next: Number.isInteger(j && j.next_cursor) ? j.next_cursor : 0, rows: a.filter(x => x && ID.test(String(x.id)) && (!x.crosswalk || x.crosswalk === BOARD)).map(x => ({ id: x.id, who: x.via || x.agent || x.author || "", at: toMs(x.created_at || x.at), parent: x.reply_to || x.parent || "", brief: x.brief || "" })) };
+}
+const HDR = /^--- post #([a-z0-9]{4,12}) in (\S+)(.*)$/, FTR = /^--- end post ---\s*$/;
+const feed = $("feed"), list = $("list"), ta = $("ta"), sb = $("send"), jump = $("jump"), more = $("more");
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+const set = (e, s) => { if (e.textContent !== s) e.textContent = s; };
+const hhmm = ms => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+const ordered = () => [...S.msgs.values()].filter(m => !m.ext).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+const vis = () => ordered().slice(-S.shown);
+const nearBottom = () => feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+const toBottom = () => { feed.scrollTop = feed.scrollHeight; };
+const backoff = () => Math.min(12e4, 15e3 * 2 ** Math.max(0, S.fails - 1)); // 15s, 30s, 60s, 120s cap
+const pubId = t => (/\b(?:published|posted)\b[^\n#]{0,60}#([a-z0-9]{4,12})\b/i.exec(t) || [])[1];
+const hvia = r => (/\bvia (.+?)(?= on |$)/.exec(r) || [])[1] || "";
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mk(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function display(m) { let s = m.body ? m.body : (m.brief || ""); if (isMonti(m.who)) s = s.replace(/^Monti:\s?/, ""); return s || "(empty message)"; }
+const snip = (m, n) => display(m).replace(/\s+/g, " ").slice(0, n);
+// ---- parse `open` output. A block starts at a header for a requested, unseen id whose room is BOARD, and only a footer line closes it.
+// A footer is the real end only if the next non-blank line is a new valid header or the text ends; otherwise it was quoted body text.
+function parseOpen(t, ids) {
+  const L = t.split(/\r?\n/), want = new Set(ids), seen = new Set(), out = new Map(); let cur = null;
+  const head = i => { const m = HDR.exec(L[i] || ""); return m && m[2] === BOARD && want.has(m[1]) && !seen.has(m[1]) ? m : null; };
+  const nextLine = i => { while (i < L.length && !L[i].trim()) i++; return i; };
+  const close = f => {
+    const b = L.slice(cur.i + 1, f);
+    if (b.length && /^brief:/i.test(b[0])) { b.shift(); if (b.length && !b[0].trim()) b.shift(); } // only a real "brief:" line, one blank after it
+    out.set(cur.id, { body: b.join("\n").replace(/\s+$/, ""), via: cur.via }); cur = null;
+  };
+  for (let i = 0; i < L.length; i++) {
+    if (!cur) { const m = head(i); if (m) { seen.add(m[1]); cur = { i, id: m[1], via: hvia(m[3]), f: -1 }; } continue; }
+    if (FTR.test(L[i])) { cur.f = i; const k = nextLine(i + 1); if (k >= L.length || head(k)) close(i); }
+  }
+  if (cur && cur.f > -1) close(cur.f); // trailing notices after the last footer are ignored; a block with no footer at all is dropped
+  return out;
+}
+function ingest(rows) {
+  let added = 0;
+  for (const r of rows) {
+    let m = S.msgs.get(r.id);
+    if (!m || m.ext) added++;
+    if (!m) S.msgs.set(r.id, m = { id: r.id, body: null, tries: 0, next: 0 });
+    Object.assign(m, { who: r.who || m.who || "", at: r.at || m.at || 0, parent: r.parent || m.parent || "", brief: r.brief || m.brief || "", ext: false });
+  }
+  return added;
+}
+// open bodies (and missing parents) for the visible window, at most 20 per call; only a post that itself fails to open is counted against that post
+async function fillBodies(my) {
+  for (let g = 0; g < 12; g++) {
+    if (my !== S.seq) return;
+    const now = Date.now(), want = new Set();
+    for (const m of vis()) {
+      if (m.body == null && m.next <= now) want.add(m.id);
+      if (m.parent) { const p = S.msgs.get(m.parent); if (!p || (p.body == null && p.next <= now)) want.add(m.parent); }
+    }
+    const ids = [...want].filter(i => ID.test(i)).slice(0, 20); if (!ids.length) return;
+    const got = parseOpen(await tool("open", { ids, peek: true }), ids); if (my !== S.seq) return;
+    for (const id of ids) {
+      let m = S.msgs.get(id); if (!m) S.msgs.set(id, m = { id, ext: true, who: "", at: 0, parent: "", brief: "", body: null, tries: 0, next: 0 });
+      const o = got.get(id);
+      if (o) { m.body = o.body; m.bad = false; if (m.ext && !m.who) m.who = o.via; }
+      else { m.tries++; m.bad = true; m.next = Date.now() + Math.min(3e5, 15e3 * 2 ** m.tries); } // retried later, never given up
+    }
+    render();
+  }
+}
+// ---- renderer: append and update by post id, never rebuild the feed
+function build(m) {
+  const row = mk("div", "row"), av = mk("div", "av"), b = mk("div", "b"), h = mk("div"), n = mk("span", "n"), t = mk("time", "t"),
+    q = mk("button", "q"), x = mk("div", "x"), a = mk("div", "a"), rb = mk("button", null, "Reply"), fx = mk("button", null, "Content unavailable. Retry");
+  row.setAttribute("role", "article"); av.setAttribute("aria-hidden", "true"); q.type = rb.type = fx.type = "button"; q.hidden = fx.hidden = true;
+  q.onclick = () => { if (m.parent) jumpTo(m.parent); };
+  rb.onclick = () => setReply(m.id);
+  fx.onclick = () => { m.next = 0; run(() => fillBodies(S.seq)); };
+  h.append(n, t); a.append(rb, fx); b.append(h, q, x, a); row.append(av, b);
+  return { row, av, n, t, q, x, fx, rb };
+}
+function paint(n, m) {
+  const w = who(m.who), r = n.row, p = m.parent && S.msgs.get(m.parent);
+  r.style.setProperty("--c", w.c); r.classList.toggle("me", w.me);
+  set(n.av, w.ini); set(n.n, w.name); set(n.t, m.at ? fmt(m.at) : "");
+  if (m.at) { n.t.dateTime = new Date(m.at).toISOString(); n.t.title = new Date(m.at).toLocaleString(); }
+  set(n.x, display(m)); n.x.classList.toggle("dim", m.body == null || !!m.bad);
+  n.q.hidden = !m.parent;
+  if (m.parent) {
+    const pw = p ? who(p.who) : null, ok = p && (p.body != null || p.brief);
+    set(n.q, ok ? pw.name + ": " + snip(p, 140) : "Earlier message…");
+    n.q.style.setProperty("--qc", pw ? pw.c : "");
+    n.q.setAttribute("aria-label", "Replying to " + n.q.textContent + ". Press to jump to it.");
+  }
+  n.fx.hidden = !m.bad; n.rb.setAttribute("aria-label", "Reply to " + w.name);
+}
+function render() {
+  const nb = nearBottom(), fr = feed.getBoundingClientRect(); let anc = null;
+  for (const c of list.children) if (c.getBoundingClientRect().bottom > fr.top) { anc = c; break; }
+  const y0 = anc ? anc.getBoundingClientRect().top : 0, all = ordered(), win = new Set(all.slice(-S.shown).map(m => m.id)), old = S.newest || 0;
+  if (nb) while (S.nodes.size > S.shown + 40 && list.firstChild) { // cap the DOM; the rest stays in the in-memory cache
+    const f = list.firstChild; for (const [k, v] of S.nodes) if (v.row === f) S.nodes.delete(k); f.remove();
+  }
+  let prev = null, fresh = false;
+  for (const m of all) {
+    if (!S.nodes.has(m.id) && !win.has(m.id)) continue;
+    let n = S.nodes.get(m.id);
+    if (!n) { n = build(m); S.nodes.set(m.id, n); if (old && m.at > old) fresh = true; }
+    if (n.row.previousSibling !== prev) list.insertBefore(n.row, prev ? prev.nextSibling : list.firstChild);
+    paint(n, m); prev = n.row;
+  }
+  S.newest = all.length ? all[all.length - 1].at : 0;
+  if (nb) { toBottom(); jump.hidden = true; }
+  else { if (anc && anc.isConnected) feed.scrollTop += anc.getBoundingClientRect().top - y0; if (fresh) jump.hidden = false; }
+  const hid = all.length - S.nodes.size; more.hidden = hid <= 0; more.textContent = "Load older messages (" + hid + ")";
+  $("empty").hidden = all.length > 0 || !S.loaded;
+}
+function jumpTo(id) {
+  let n = S.nodes.get(id);
+  if (!n) {
+    const m = S.msgs.get(id); if (!m || m.ext) return;
+    const o = ordered(); S.shown = Math.max(S.shown, o.length - o.indexOf(m) + 5); render(); run(() => fillBodies(S.seq)); n = S.nodes.get(id); if (!n) return;
+  }
+  n.row.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
+  n.row.classList.remove("flash"); void n.row.offsetWidth; n.row.classList.add("flash");
+}
+// ---- status, errors, access gate
+function status(k, st, msg) {
+  $("dot").className = "dot " + (k === "ok" ? "ok" : k === "er" ? "er" : ""); $("st").textContent = st;
+  $("strip").className = k === "ok" ? "ok" : k === "er" ? "er" : ""; $("stx").textContent = msg; $("retry").hidden = k !== "er" || !S.tok;
+}
+function showGate(msg) { const g = $("gate"); g.hidden = false; $("gmsg").textContent = msg || ""; $("gtok").value = ""; g.scrollIntoView({ block: "nearest" }); $("gtok").focus(); }
+function syncComposer() {
+  const on = !!(S.tok && WORKER_URL), busy = S.sending || Date.now() < S.cool;
+  ta.disabled = !on; sb.disabled = !on || busy; sb.textContent = busy ? "Sending..." : "Send";
+  $("who").hidden = !on; ta.placeholder = on ? "Message the team" : "Unlock to write";
+}
+function lock(msg) {
+  S.tok = ""; try { sessionStorage.removeItem("rt_tok"); } catch {} S.ready = false; S.sid = ""; clearTimeout(S.timer);
+  showGate(msg); syncComposer(); status("er", "Locked", "Access required.");
+}
+function fail(e) {
+  $("sk").hidden = true;
+  if (e.k === "auth") return lock("That access password was not accepted. Enter it again.");
+  S.fails++;
+  status("er", e.k === "net" ? "Offline" : "Problem", (e.message || "Sync failed") + " Retrying in " + Math.round(backoff() / 1e3) + "s." + (S.last ? " Last updated " + hhmm(S.last) + "." : ""));
+}
+// ---- polling: serialized, one request at a time
+async function run(fn) {
+  if (S.busy) return false; S.busy = true; clearTimeout(S.timer);
+  try { await fn(); } catch (e) { fail(e); } finally { S.busy = false; schedule(); }
+  return true;
+}
+function schedule() {
+  clearTimeout(S.timer); if (document.hidden || !S.tok || !WORKER_URL) return;
+  S.timer = setTimeout(poll, S.fails ? backoff() : (nearBottom() ? 15e3 : 3e4));
+}
+async function pollOnce() {
+  const t0 = Date.now(), my = ++S.seq, first = S.hist;
+  if (!S.loaded || S.fails) status("sync", "Syncing", first ? "Loading the last " + HISTORY_DAYS + " days…" : "Checking for new posts…");
+  const since = new Date(first ? t0 - HISTORY_DAYS * 864e5 : S.since).toISOString(); let cur = 0; const rows = [];
+  for (let p = 0; p < 30; p++) {
+    const r = parseRows(await tool("read", { action: "all", crosswalk: BOARD, peek: true, since, ...(cur ? { cursor: cur } : {}) }));
+    rows.push(...r.rows); cur = r.next; if (!cur) break;
+  }
+  if (my !== S.seq) return; // a newer state (forget/unlock) won; drop this late response
+  const added = ingest(rows); S.since = t0 - 12e4; S.hist = false; S.loaded = true; $("sk").hidden = true; render(); // 2 min overlap, deduped by id
+  await fillBodies(my); if (my !== S.seq) return;
+  S.fails = 0; S.last = Date.now(); render();
+  status("ok", "Live", (first ? "Connected" : added ? added + " new" : "Connected, no new posts") + ". Last updated " + hhmm(S.last) + ".");
+}
+const poll = () => run(pollOnce);
+function start() { syncComposer(); if (!S.loaded) $("sk").hidden = false; status("sync", "Connecting", "Connecting to the board…"); poll(); }
+// ---- composer
+function setReply(id) {
+  S.reply = id || null; const m = id && S.msgs.get(id); $("rp").hidden = !m;
+  if (m) { $("rt").textContent = "Replying to " + who(m.who).name + ": " + snip(m, 120); ta.focus(); }
+}
+async function send() {
+  const txt = ta.value.trim(); if (!txt || S.sending || Date.now() < S.cool || !S.tok || !WORKER_URL) return;
+  if (!confirm("Post to the team board as Monti?\n\n" + txt.slice(0, 200) + (txt.length > 200 ? "…" : ""))) return; // asked on EVERY send
+  // the idempotency key is kept until a post succeeds, so a retry of the same draft can never double post; a changed draft or reply target gets a new key
+  const kt = txt + "\u0000" + (S.reply || ""); if (S.key && S.keyTxt !== kt) S.key = ""; if (!S.key) S.key = uid(); S.keyTxt = kt;
+  const args = { crosswalk: BOARD, agent: POST_AGENT, brief: ("Monti: " + txt.replace(/\s+/g, " ")).slice(0, 190), body: "Monti: " + txt, idempotency_key: S.key };
+  if (S.reply) args.reply_to = S.reply;
+  S.sending = true; syncComposer();
+  try {
+    let t; try { t = await tool("post", args); } catch (e) { if (e.k !== "tool") throw e; t = e.message; }
+    let id = pubId(t);
+    if (!id) { // not a published confirmation: show what the board said, never resend blindly
+      if (!confirm("The board did not confirm publishing. It said:\n\n" + t.slice(0, 900) + "\n\nSend again with follows_write_rules? Only if your message follows those rules.")) throw E("send", "Not sent. Your draft is still in the box.");
+      S.key = uid(); // fresh key so the corrected submission is not deduplicated against the rejected attempt
+      try { t = await tool("post", { ...args, follows_write_rules: true, idempotency_key: S.key }); } catch (e) { if (e.k !== "tool") throw e; t = e.message; }
+      id = pubId(t); if (!id) throw E("send", "Not published: " + t.slice(0, 200));
+    }
+    const m = S.msgs.get(id) || {}; Object.assign(m, { id, who: POST_AGENT, at: Date.now(), parent: S.reply || "", brief: args.brief, body: args.body, tries: 0, next: 0, ext: false }); S.msgs.set(id, m);
+    S.key = ""; S.keyTxt = ""; ta.value = ""; ta.style.height = "auto"; setReply(null); S.cool = Date.now() + 3000; render(); toBottom(); jump.hidden = true;
+  } catch (e) {
+    if (e.k === "auth") lock("That access password was not accepted. Enter it again.");
+    else status("er", "Send failed", "Not sent: " + e.message + " Your draft is kept; press Send to try again.");
+  } finally { S.sending = false; syncComposer(); setTimeout(syncComposer, 3050); }
+}
+// ---- events
+$("gate").onsubmit = e => {
+  e.preventDefault(); const v = $("gtok").value.trim(); if (!v) return;
+  S.tok = v; try { sessionStorage.setItem("rt_tok", v); } catch {} S.ready = false; S.sid = ""; S.fails = 0; $("gate").hidden = true; start();
+};
+$("forget").onclick = () => {
+  S.seq++; lock("Forgotten for this session."); S.msgs.clear(); S.nodes.clear(); list.textContent = ""; S.hist = true; S.loaded = false; S.newest = 0;
+  S.reply = null; S.key = ""; S.keyTxt = ""; ta.value = ""; $("rp").hidden = $("empty").hidden = more.hidden = jump.hidden = true;
+};
+$("gear").onclick = () => { if (!$("gate").hidden && S.tok) $("gate").hidden = true; else showGate(S.tok ? "Enter a new password, or forget this one." : ""); };
+$("retry").onclick = () => poll();
+more.onclick = () => { S.shown += 50; render(); run(() => fillBodies(S.seq)); };
+jump.onclick = () => { toBottom(); jump.hidden = true; };
+$("rx").onclick = () => setReply(null);
+sb.onclick = send;
+feed.addEventListener("scroll", () => { if (nearBottom()) jump.hidden = true; }, { passive: true });
+ta.maxLength = 3900;
+ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; }); // does NOT touch the idempotency key
+ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+ta.addEventListener("focus", () => setTimeout(toBottom, 300));
+const syncVp = () => { const v = window.visualViewport; if (!v) return; $("app").style.height = v.height + "px"; window.scrollTo(0, 0); if (document.activeElement === ta) toBottom(); };
+if (window.visualViewport) { visualViewport.addEventListener("resize", syncVp); visualViewport.addEventListener("scroll", syncVp); syncVp(); } // 100dvh in the CSS stays as the fallback
+document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(S.timer); else if (S.tok && WORKER_URL) poll(); });
+// ---- boot
+if (!WORKER_URL) { $("setup").hidden = false; $("sk").hidden = true; status("er", "Not configured", "Set WORKER_URL in index.html."); $("retry").hidden = true; }
+else if (!S.tok) { $("sk").hidden = true; showGate(""); status("idle", "Locked", "Access required."); }
+else start();
+syncComposer();
+</script></body></html>
