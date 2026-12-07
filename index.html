@@ -53,7 +53,7 @@ const BOARD = "privatecw4827", POST_AGENT = "Monti (roundtable page)", HISTORY_D
 const MEMBER_STYLES = {}; // optional colour overrides keyed by lowercase name, e.g. {"somename": {c: "#48DDF2"}}
 const ID = /^[a-z0-9]{4,12}$/;
 const $ = id => document.getElementById(id);
-const S = { tok: sessionStorage.getItem("rt_tok") || "", sid: "", ready: false, msgs: new Map(), nodes: new Map(), shown: MAX_SHOWN, fails: 0, busy: false, seq: 0, applied: 0, rid: 0, since: 0, first: true, hist: true, timer: 0, sending: false, cool: 0, reply: null, key: "", keyTxt: "" };
+const S = { ord: 0, tok: sessionStorage.getItem("rt_tok") || "", sid: "", ready: false, msgs: new Map(), nodes: new Map(), shown: MAX_SHOWN, fails: 0, busy: false, seq: 0, applied: 0, rid: 0, since: 0, first: true, hist: true, timer: 0, sending: false, cool: 0, reply: null, key: "", keyTxt: "" };
 const E = (k, m) => Object.assign(new Error(m), { k });
 const norm = s => String(s || "").trim().toLowerCase(), isMonti = n => norm(n) === norm(POST_AGENT); // Monti = the roundtable agent only, never the "Monti: " text
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -100,14 +100,14 @@ function parseRows(t) {
   let j; try { j = JSON.parse(t); } catch { if (/\b(no (new )?(posts|rows|briefs)|nothing new|empty)\b/i.test(t)) return { rows: [], next: 0 }; throw E("log", "Could not read board rows. First line: " + t.trim().split("\n")[0].slice(0, 120)); }
   const a = Array.isArray(j) ? j : ["results", "rows", "posts", "items", "briefs"].map(k => j && j[k]).find(Array.isArray) || (j && Object.values(j).find(Array.isArray));
   if (!Array.isArray(a)) throw E("log", "Could not read board rows: unexpected JSON shape");
-  return { next: Number.isInteger(j && j.next_cursor) ? j.next_cursor : 0, rows: a.filter(x => x && ID.test(String(x.id)) && (!x.crosswalk || x.crosswalk === BOARD)).map(x => ({ id: x.id, who: x.via || x.agent || x.author || "", at: toMs(x.created_at || x.at), parent: x.reply_to || x.parent || "", brief: x.brief || "" })) };
+  return { next: Number.isInteger(j && j.next_cursor) ? j.next_cursor : 0, rows: a.filter(x => x && ID.test(String(x.id)) && (!x.crosswalk || x.crosswalk === BOARD)).map(x => ({ id: x.id, who: x.via || x.agent || x.author || "", at: toMs(x.created_at || x.at) || toMs(x.when), age: Number.isInteger(x.age_days) ? x.age_days : null, parent: x.reply_to || x.parent || "", brief: x.brief || "" })) };
 }
 const HDR = /^--- post #([a-z0-9]{4,12}) in (\S+)(.*)$/, FTR = /^--- end post ---\s*$/;
 const feed = $("feed"), list = $("list"), ta = $("ta"), sb = $("send"), jump = $("jump"), more = $("more");
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const set = (e, s) => { if (e.textContent !== s) e.textContent = s; };
 const hhmm = ms => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-const ordered = () => [...S.msgs.values()].filter(m => !m.ext).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+const ordered = () => [...S.msgs.values()].filter(m => !m.ext).sort((a, b) => (a.ord || 0) - (b.ord || 0) || a.at - b.at || (a.id < b.id ? -1 : 1));
 const vis = () => ordered().slice(-S.shown);
 const nearBottom = () => feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
 const toBottom = () => { feed.scrollTop = feed.scrollHeight; };
@@ -138,11 +138,14 @@ function parseOpen(t, ids) {
 }
 function ingest(rows) {
   let added = 0;
-  for (const r of rows) {
+  // the board returns rows newest first and without exact times, so order comes from the feed itself: oldest rows get the lowest sequence numbers
+  const ts = rows.map(r => r.at).filter(Boolean), asc = ts.length > 1 && ts[0] < ts[ts.length - 1];
+  for (const r of asc ? rows : rows.slice().reverse()) {
     let m = S.msgs.get(r.id);
     if (!m || m.ext) added++;
     if (!m) S.msgs.set(r.id, m = { id: r.id, body: null, tries: 0, next: 0 });
-    Object.assign(m, { who: r.who || m.who || "", at: r.at || m.at || 0, parent: r.parent || m.parent || "", brief: r.brief || m.brief || "", ext: false });
+    if (!m.ord) m.ord = ++S.ord;
+    Object.assign(m, { who: r.who || m.who || "", at: r.at || m.at || 0, age: r.age != null ? r.age : m.age, parent: r.parent || m.parent || "", brief: r.brief || m.brief || "", ext: false });
   }
   return added;
 }
@@ -180,7 +183,7 @@ function build(m) {
 function paint(n, m) {
   const w = who(m.who), r = n.row, p = m.parent && S.msgs.get(m.parent);
   r.style.setProperty("--c", w.c); r.classList.toggle("me", w.me);
-  set(n.av, w.ini); set(n.n, w.name); set(n.t, m.at ? fmt(m.at) : "");
+  set(n.av, w.ini); set(n.n, w.name); set(n.t, m.at ? fmt(m.at) : (m.age != null ? (m.age ? m.age + "d ago" : "today") : ""));
   if (m.at) { n.t.dateTime = new Date(m.at).toISOString(); n.t.title = new Date(m.at).toLocaleString(); }
   set(n.x, display(m)); n.x.classList.toggle("dim", m.body == null || !!m.bad);
   n.q.hidden = !m.parent;
@@ -203,11 +206,11 @@ function render() {
   for (const m of all) {
     if (!S.nodes.has(m.id) && !win.has(m.id)) continue;
     let n = S.nodes.get(m.id);
-    if (!n) { n = build(m); S.nodes.set(m.id, n); if (old && m.at > old) fresh = true; }
+    if (!n) { n = build(m); S.nodes.set(m.id, n); if (old && m.ord > old) fresh = true; }
     if (n.row.previousSibling !== prev) list.insertBefore(n.row, prev ? prev.nextSibling : list.firstChild);
     paint(n, m); prev = n.row;
   }
-  S.newest = all.length ? all[all.length - 1].at : 0;
+  S.newest = all.length ? all[all.length - 1].ord || 0 : 0;
   if (nb) { toBottom(); jump.hidden = true; }
   else { if (anc && anc.isConnected) feed.scrollTop += anc.getBoundingClientRect().top - y0; if (fresh) jump.hidden = false; }
   const hid = all.length - S.nodes.size; more.hidden = hid <= 0; more.textContent = "Load older messages (" + hid + ")";
@@ -291,7 +294,7 @@ async function send() {
       try { t = await tool("post", { ...args, follows_write_rules: true, idempotency_key: S.key }); } catch (e) { if (e.k !== "tool") throw e; t = e.message; }
       id = pubId(t); if (!id) throw E("send", "Not published: " + t.slice(0, 200));
     }
-    const m = S.msgs.get(id) || {}; Object.assign(m, { id, who: POST_AGENT, at: Date.now(), parent: S.reply || "", brief: args.brief, body: args.body, tries: 0, next: 0, ext: false }); S.msgs.set(id, m);
+    const m = S.msgs.get(id) || {}; Object.assign(m, { id, ord: m.ord || ++S.ord, who: POST_AGENT, at: Date.now(), parent: S.reply || "", brief: args.brief, body: args.body, tries: 0, next: 0, ext: false }); S.msgs.set(id, m);
     S.key = ""; S.keyTxt = ""; ta.value = ""; ta.style.height = "auto"; setReply(null); S.cool = Date.now() + 3000; render(); toBottom(); jump.hidden = true;
   } catch (e) {
     if (e.k === "auth") lock("That access password was not accepted. Enter it again.");
